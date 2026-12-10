@@ -1,114 +1,94 @@
-# Vibecoding Project Tracker — Design
+# PromptPilot — Design
 
-**Status:** Hackathon starter design doc · fill in the **`<TODO>`** sections before you tag `design-done`.
+**Status:** Filled in by Manthan Makwana (@Manthan3932) · `design-done`.
 
-**Why this file exists.** This tracker is your tool. It should look like *your* tool — not a generic Kanban with default Tailwind blue. Twenty minutes of design decisions here will be visible on every screen for as long as you use this tracker.
-
-**Who owns this.** You. Fill it in right after (or alongside) the PRD review in M2. Before you start M4 (`data-model`), this file should be filled in and the colors should already be in `tailwind.config.js`.
+**Why this file exists.** This tracker is your tool. It should look like *your* tool — not a generic Kanban with default Tailwind blue. Every token below is already in `tailwind.config.js`.
 
 ---
 
 ## 1. Mood / vibe
 
-One sentence that captures the feeling the tracker should leave you with.
+**A calm night-shift cockpit: focused and quiet, with one warm signal light telling you what to do next.**
 
-`<TODO>`
+References that capture the vibe:
 
-Two or three references that capture the vibe (links to dribbble shots, screenshots of apps you admire, Pinterest boards — anything visual):
-
-- `<TODO>`
-- `<TODO>`
-- `<TODO>`
+- Linear's issue board: dense, calm, keyboard-first.
+- Raycast: violet-on-ink branding, a single strong accent.
+- A pilot's checklist: labels in monospace, status as small lights.
 
 Anti-references — what we are explicitly **not** trying to look like:
 
-- `<TODO>`
+- Trello's default blue, or any "corporate dashboard" with heavy shadows and gradients.
 
 ## 2. Color palette
-
-These are the colors the build milestones will reference. Once chosen, paste the hex values into `tailwind.config.js` so you and your AI teammates can use Tailwind utility classes (e.g. `bg-brand-primary`, `border-due-warning`).
 
 ### Brand
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `<TODO>` | Header, "+" button, focus rings |
-| `brand-accent` | `<TODO>` | Highlights, hover states, links |
-| `surface-page` | `<TODO>` | Page background |
-| `surface-card` | `<TODO>` | Card background |
-| `text-primary` | `<TODO>` | Body text |
-| `text-muted` | `<TODO>` | Captions, dates, counts |
+| `brand-primary` | `#5B3DF5` | Header wordmark, "+" button, focus rings |
+| `brand-accent` | `#F5A524` | Highlights, the "copy" moment, Pilot Mode spotlight |
+| `surface-page` | `#F4F2FA` | Page background |
+| `surface-card` | `#FFFFFF` | Card background |
+| `text-primary` | `#1C1733` | Body text |
+| `text-muted` | `#6E6A85` | Captions, dates, counts |
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `<TODO>` | Cards tagged `feature` (accent stripe + icon) |
-| `type-bug` | `<TODO>` | Cards tagged `bug` (accent stripe + icon) |
+| `type-feature` | `#0E9F8E` | Cards tagged `feature` (left accent stripe + ✦ spark icon) |
+| `type-bug` | `#D6457A` | Cards tagged `bug` (left accent stripe + bug icon) |
 
 ### Due-date states (M8 `due-tint`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `<TODO>` | More than 2 days out |
-| `due-warning` | `<TODO>` | Less than 24 hours |
-| `due-overdue` | `<TODO>` | Past due |
-| `due-neutral` | `<TODO>` | Done (overrides date) |
+| `due-safe` | `#3E9B6A` | More than 2 days out (also: no due date or 1–2 days out stays calm) |
+| `due-warning` | `#E8930C` | Less than 24 hours |
+| `due-overdue` | `#D92D20` | Past due |
+| `due-neutral` | `#A3A0B5` | Done (overrides date) |
 
 ## 3. Typography
 
 | Role | Font | Why |
 |---|---|---|
-| Heading | `<TODO>` | `<TODO one sentence>` |
-| Body | `<TODO>` | `<TODO one sentence>` |
-| Monospace (tags, badges, code) | `<TODO>` | `<TODO one sentence>` |
+| Heading | Space Grotesk | Slightly technical and quirky, so the tool feels made by a vibecoder, not a bank. |
+| Body | Inter | Highly legible at 12–14 px on dense cards. |
+| Monospace (tags, badges, code) | JetBrains Mono | Task IDs, badges and prompt context read like code, because they are. |
 
-Suggested sizes (override only if the design demands it):
-
-- Page title: 24 px / semibold
-- Section header: 16 px / semibold uppercase
-- Card title: 14 px / medium
-- Body: 14 px / regular
-- Caption: 12 px / regular muted
+Sizes: page title 24 px semibold · section header 12 px semibold uppercase mono · card title 14 px medium · body 14 px · caption 12 px muted.
 
 ## 4. Component principles
 
-One short sentence per element. These set the tone for the build phase. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
-
-- **Cards:** `<TODO>` (e.g. "Light, almost weightless; the only weight is from a 1px border, no shadow except on hover.")
-- **Buttons:** `<TODO>` (e.g. "Solid fill, no gradient, generous padding, rounded-md.")
-- **Modal:** `<TODO>` (e.g. "Centered, max-width-md, slate-900 backdrop at 50% opacity.")
-- **Empty states:** `<TODO>` (e.g. "Dashed border, muted text, never sad.")
-- **Drag affordance (if used):** `<TODO>` (e.g. "None — we use a status dropdown.")
+- **Cards:** White, 1 px border, a 4 px left stripe in the task-type color; the due-state shows as a soft tinted ring, shadow only on hover.
+- **Buttons:** Solid brand-primary fill for the one main action, quiet ghost buttons for everything else, rounded-lg, never a gradient.
+- **Modal:** Centered, max-w-2xl, ink backdrop at 50 % opacity with a light blur; two columns so the Context field gets real space.
+- **Empty states:** Dashed border, muted text, a short encouraging line — never sad.
+- **Drag affordance:** Cards can be dragged between columns (secret sauce); the target column glows violet while hovered. The status dropdown still works for keyboard users.
 
 ## 5. Voice / microcopy
 
-Three lines of microcopy that capture the tone of the product. Keep it short — these are the words a stressed user reads at 11pm.
-
 | Where | Text |
 |---|---|
-| "+" button label | `<TODO>` (e.g. "+ Task" or "Add task" or "New") |
-| Empty column placeholder | `<TODO>` (e.g. "Nothing here yet — keep going.") |
-| Toast after "Copy as Prompt Context" | `<TODO>` (e.g. "Copied. Now paste it into the AI.") |
-| Confirm-delete message | `<TODO>` (e.g. "Delete this task? You can't undo.") |
-| Handoff toast (M7 `task-owner`) | `<TODO>` (e.g. "Handed off to {name}. They've got it.") |
+| "+" button label | "+ New task" |
+| Empty column placeholder | "Nothing here yet — keep vibing." |
+| Toast after "Copy Context" | "Context copied. Paste it into your AI." |
+| Confirm-delete message | "Delete this task? This can't be undone." |
+| Handoff toast (M7 `task-owner`) | "Handed off to {name}. They've got it." |
 
 ## 6. Logo / wordmark
 
-The tracker probably doesn't need a logo, but it does need a name and a wordmark style.
-
-- **Product name:** `<TODO>` (match PRD §11 project identity)
-- **Wordmark style:** `<TODO>` (e.g. "Just the name in the heading font, brand-primary color, no icon.")
+- **Product name:** PromptPilot (matches PRD §11)
+- **Wordmark style:** "Prompt" in text-primary + "Pilot" in brand-primary, Space Grotesk semibold, with a small amber dot as the signal light.
 
 ## 7. Out of scope (this hackathon)
 
-To keep design tight, the following are explicitly not part of `design-done`:
-
-- A dark mode toggle. Pick one mode and ship it.
-- Multiple themes. One brand, applied consistently.
-- Animations beyond a 200 ms fade on toast notifications.
-- A custom icon set. Use [Lucide icons](https://lucide.dev) via Tailwind classes if you need any.
+- A dark mode toggle. Light mode only.
+- Multiple themes.
+- Animations beyond short fades / slides on toasts and the Pilot Mode spotlight.
+- A custom icon set — inline SVG icons only.
 
 ---
 
-*DESIGN.md version: hackathon-starter v1*
+*DESIGN.md version: PromptPilot v1*
