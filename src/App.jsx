@@ -6,6 +6,8 @@ import TeamStrip from './components/TeamStrip.jsx';
 import Toast from './components/Toast.jsx';
 import DueLegend from './components/DueLegend.jsx';
 import AnchorBoard, { DEFAULT_ANCHORS } from './components/AnchorBoard.jsx';
+import PilotMode from './components/PilotMode.jsx';
+import { chime } from './sound.js';
 
 export { STAGES, TEAM };
 
@@ -65,6 +67,31 @@ export default function App() {
     closeModal();
   };
 
+  // M12 secret-sauce — drag-to-move + Pilot Mode.
+  const [pilot, setPilot] = useState(false);
+  const moveTask = (id, status) => {
+    const task = tasks.find((t) => t.id === id);
+    if (!task || task.status === status) return;
+    setTasks((all) => all.map((t) => (t.id === id ? { ...t, status } : t)));
+    const label = STAGES.find((s) => s.id === status)?.label;
+    chime(status === 'done' ? 'done' : 'move');
+    notify(status === 'done' ? `Shipped “${task.title}”. Nice landing.` : `Moved to ${label}.`);
+  };
+
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName ?? '');
+      if (typing || editing || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toLowerCase() === 'p') setPilot((v) => !v);
+      if (e.key.toLowerCase() === 'n' && !pilot) {
+        e.preventDefault();
+        setEditing({ task: makeTask(), isNew: true });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [editing, pilot]);
+
   // M11 project-deliverables
   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', DEFAULT_ANCHORS);
   const updateAnchor = (id, url) => {
@@ -103,9 +130,20 @@ export default function App() {
           </h1>
           <p className="text-sm text-ink-muted">Every task remembers the prompt that built it.</p>
         </div>
-        <button onClick={openNew} className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-primary/90 focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
-          + New task
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setPilot(true)}
+            title="Spotlight the most urgent task (P)"
+            className="flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-brand-accent/60"
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-accent" />
+            Pilot Mode
+            <kbd className="rounded bg-white/15 px-1 font-mono text-[10px]">P</kbd>
+          </button>
+          <button onClick={openNew} title="New task (N)" className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-primary/90 focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
+            + New task
+          </button>
+        </div>
       </header>
 
       <AnchorBoard anchors={anchors} onChange={updateAnchor} />
@@ -115,7 +153,21 @@ export default function App() {
         <DueLegend />
       </div>
 
-      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} onCopied={notify} flashId={flashId} now={now} />
+      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} onCopied={notify} onMove={moveTask} flashId={flashId} now={now} />
+
+      {pilot && (
+        <PilotMode
+          tasks={tasks}
+          now={now}
+          onClose={() => setPilot(false)}
+          onOpen={(t) => {
+            setPilot(false);
+            openEdit(t);
+          }}
+          onMove={moveTask}
+          onCopied={notify}
+        />
+      )}
 
       {editing && (
         <TaskModal

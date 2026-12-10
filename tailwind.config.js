@@ -41,6 +41,7 @@ export default {
       animation: {
         toast: 'toast 200ms ease-out',
         handoff: 'handoff 900ms ease-out 2',
+        pilot: 'toast 250ms ease-out',
       },
       fontFamily: {
         heading: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
