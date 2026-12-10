@@ -120,7 +120,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen px-6 py-6">
+    <div className="min-h-screen px-6 py-6 lg:px-[2cm]">
       <header className="mb-6 flex items-end justify-between">
         <div>
           <h1 className="font-heading text-3xl font-bold tracking-tight text-ink">
