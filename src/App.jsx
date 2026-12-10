@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { STAGES, TEAM, seedTasks } from './data.js';
+import { STAGES, TEAM, seedTasks, makeTask } from './data.js';
 import Board from './components/Board.jsx';
+import TaskModal from './components/TaskModal.jsx';
 
 export { STAGES, TEAM };
 
@@ -42,7 +43,23 @@ export function useLocalStorage(key, initialValue) {
 }
 
 export default function App() {
-  const [tasks] = useLocalStorage('vibetracker.tasks', seedTasks);
+  const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', seedTasks);
+  // { task, isNew } while the modal is open, otherwise null.
+  const [editing, setEditing] = useState(null);
+
+  const openNew = () => setEditing({ task: makeTask(), isNew: true });
+  const openEdit = (task) => setEditing({ task, isNew: false });
+  const closeModal = () => setEditing(null);
+
+  const saveTask = (task) => {
+    setTasks((all) => (all.some((t) => t.id === task.id) ? all.map((t) => (t.id === task.id ? task : t)) : [...all, task]));
+    closeModal();
+  };
+
+  const deleteTask = (id) => {
+    setTasks((all) => all.filter((t) => t.id !== id));
+    closeModal();
+  };
 
   return (
     <div className="min-h-screen px-6 py-6">
@@ -54,9 +71,23 @@ export default function App() {
           </h1>
           <p className="text-sm text-ink-muted">Every task remembers the prompt that built it.</p>
         </div>
+        <button onClick={openNew} className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-primary/90 focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
+          + New task
+        </button>
       </header>
 
-      <Board tasks={tasks} />
+      <Board tasks={tasks} onOpen={openEdit} />
+
+      {editing && (
+        <TaskModal
+          key={editing.task.id}
+          task={editing.task}
+          isNew={editing.isNew}
+          onSave={saveTask}
+          onDelete={deleteTask}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 }
