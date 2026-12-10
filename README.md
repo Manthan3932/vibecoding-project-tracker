@@ -2,6 +2,21 @@
 
 > **Fork by [@Manthan3932](https://github.com/Manthan3932)** · UXDM VibeCoding Hackathon WS26/27
 
+## PromptPilot — every task remembers the prompt that built it
+
+| Milestone | What's in this fork |
+|---|---|
+| M4–M5 | Four-column board, add / edit / delete modal, localStorage persistence |
+| M6 | Feature (teal ✦) vs. bug (pink 🐞) stripes, badges and modal header |
+| M7 | Owner avatars, "Hand off to…" on every card, pulse + toast, team "driving" strip |
+| M8 | Automatic due tint: > 2 days calm · < 24 h warning · past due alarm · done neutral |
+| M9 | Context field with template, live Markdown preview, AI tool, "last updated" |
+| M10 | **Copy Context** on every card + in the modal — a paste-ready AI briefing |
+| M11 | Final deliverables bar (Presentation / Demo / Report / Documentation) |
+| M12 | **Pilot Mode** (press **P**): spotlights the most urgent task with *why now* + copy; drag-and-drop between columns; landing chime; **N** = new task |
+
+Pitch script: [`PITCH.md`](PITCH.md)
+
 You're forking this repo as the starting point for the **UXDM Hackathon 2026**. The goal of the hackathon is to ship a Vibecoding Project Tracker in ~3 hours: a Kanban-style tool that tracks your vibecoding tasks and stores the prompts that produced them.
 
 This starter gives you:
