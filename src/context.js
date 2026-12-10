@@ -18,6 +18,57 @@ Prompts or approaches already tried, and what happened.
 The very next step for whoever (human or AI) continues this.
 `;
 
+const STATUS_LABEL = { todo: 'To Do', 'in-progress': 'In Progress', review: 'Review', done: 'Done' };
+
+/** M10 — serialize a task into a briefing that reads naturally when pasted into an AI chat. */
+export function buildPromptContext(task) {
+  const meta = [
+    `- **Type:** ${task.type === 'bug' ? 'Bug' : 'Feature'}`,
+    `- **Status:** ${STATUS_LABEL[task.status] ?? task.status}`,
+    `- **Owner:** ${task.assignee}`,
+    task.dueDate && `- **Due:** ${task.dueDate}`,
+    task.contextTool && `- **Last worked on in:** ${task.contextTool}`,
+  ].filter(Boolean);
+
+  const body = (task.context ?? '').trim().replace(/^##\s*Context\s*\n+/i, '');
+
+  return [
+    `# Task: ${task.title}`,
+    '',
+    "You're picking up a task from my vibecoding project tracker (PromptPilot). Read the briefing below, then continue from **Pick up**.",
+    '',
+    ...meta,
+    '',
+    '## Description',
+    task.description?.trim() || '_No description._',
+    '',
+    '## Context',
+    body || '_No context written yet._',
+    '',
+    '---',
+    'Ask me if anything is unclear before writing code.',
+  ].join('\n');
+}
+
+export async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Fallback for browsers / frames that block the async clipboard API.
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }
+}
+
 /** "just now", "5 min ago", "2 h ago", "3 d ago". */
 export function timeAgo(iso, now = new Date()) {
   if (!iso) return null;

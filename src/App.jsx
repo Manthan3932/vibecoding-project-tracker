@@ -105,7 +105,7 @@ export default function App() {
         <DueLegend />
       </div>
 
-      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} flashId={flashId} now={now} />
+      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} onCopied={notify} flashId={flashId} now={now} />
 
       {editing && (
         <TaskModal
@@ -115,6 +115,7 @@ export default function App() {
           onSave={saveTask}
           onDelete={deleteTask}
           onClose={closeModal}
+          onCopied={notify}
         />
       )}
 

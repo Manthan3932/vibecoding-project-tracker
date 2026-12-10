@@ -1,7 +1,7 @@
 import { STAGES } from '../data.js';
 import TaskCard from './TaskCard.jsx';
 
-export default function Board({ tasks, onOpen, onHandoff, flashId, now }) {
+export default function Board({ tasks, onOpen, onHandoff, onCopied, flashId, now }) {
   return (
     <main className="grid grid-cols-4 gap-4">
       {STAGES.map((stage) => {
@@ -14,7 +14,7 @@ export default function Board({ tasks, onOpen, onHandoff, flashId, now }) {
             </header>
             <div className="flex flex-1 flex-col gap-2">
               {columnTasks.map((task) => (
-                <TaskCard key={task.id} task={task} onOpen={onOpen} onHandoff={onHandoff} flash={flashId === task.id} now={now} />
+                <TaskCard key={task.id} task={task} onOpen={onOpen} onHandoff={onHandoff} onCopied={onCopied} flash={flashId === task.id} now={now} />
               ))}
               {columnTasks.length === 0 && (
                 <p className="rounded-lg border border-dashed border-ink-muted/30 p-4 text-center text-xs text-ink-muted">

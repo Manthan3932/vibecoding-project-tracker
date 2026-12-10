@@ -2,8 +2,9 @@ import { TEAM } from '../data.js';
 import TypeBadge, { TYPE_STYLE } from './TypeBadge.jsx';
 import Avatar from './Avatar.jsx';
 import { DUE_STYLE, dueState, dueText } from '../due.js';
+import CopyContextButton from './CopyContextButton.jsx';
 
-export default function TaskCard({ task, onOpen, onHandoff, flash, now }) {
+export default function TaskCard({ task, onOpen, onHandoff, onCopied, flash, now }) {
   const type = TYPE_STYLE[task.type] ?? TYPE_STYLE.feature;
   const due = DUE_STYLE[dueState(task, now)];
   const stop = (e) => e.stopPropagation();
@@ -22,12 +23,17 @@ export default function TaskCard({ task, onOpen, onHandoff, flash, now }) {
         <h3 className={`text-sm font-medium leading-snug text-ink ${task.status === 'done' ? 'line-through decoration-ink-muted/50' : ''}`}>{task.title}</h3>
         <TypeBadge type={task.type} />
       </div>
-      {task.dueDate && (
-        <span className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${due.chip}`}>
-          {dueState(task, now) === 'overdue' && '⚠ '}
-          {dueText(task, now)}
-        </span>
-      )}
+      <div className="flex items-center justify-between gap-2">
+        {task.dueDate ? (
+          <span className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${due.chip}`}>
+            {dueState(task, now) === 'overdue' && '⚠ '}
+            {dueText(task, now)}
+          </span>
+        ) : (
+          <span />
+        )}
+        <CopyContextButton task={task} onCopied={onCopied} />
+      </div>
 
       <div className="mt-3 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">

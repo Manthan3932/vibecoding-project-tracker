@@ -3,6 +3,7 @@ import { STAGES, TEAM, TASK_TYPES } from '../data.js';
 import TypeBadge, { TYPE_STYLE, TypeIcon } from './TypeBadge.jsx';
 import Avatar from './Avatar.jsx';
 import { CONTEXT_TOOLS, renderMarkdown, timeAgo } from '../context.js';
+import CopyContextButton from './CopyContextButton.jsx';
 
 const label = 'mb-1 block font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted';
 const input =
@@ -11,7 +12,7 @@ const input =
 /**
  * Add / edit modal. `task` is the draft to edit; `isNew` switches the header + hides delete.
  */
-export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
+export default function TaskModal({ task, isNew, onSave, onDelete, onClose, onCopied }) {
   const [draft, setDraft] = useState(() => ({ context: '', contextTool: null, contextUpdatedAt: null, ...task }));
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
@@ -126,9 +127,12 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
               <label htmlFor="context" className="font-heading text-sm font-semibold text-ink">
                 Context <span className="font-sans text-xs font-normal text-ink-muted">· the briefing your next AI teammate reads</span>
               </label>
-              <button type="button" onClick={() => setShowPreview((v) => !v)} className="rounded-md px-2 py-1 font-mono text-[11px] text-brand-primary hover:bg-brand-primary/10">
-                {showPreview ? 'Hide preview' : 'Show preview'}
-              </button>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setShowPreview((v) => !v)} className="rounded-md px-2 py-1 font-mono text-[11px] text-brand-primary hover:bg-brand-primary/10">
+                  {showPreview ? 'Hide preview' : 'Show preview'}
+                </button>
+                <CopyContextButton task={draft} onCopied={onCopied} variant="modal" />
+              </div>
             </div>
             <div className={`grid gap-3 ${showPreview ? 'grid-cols-2' : 'grid-cols-1'}`}>
               <textarea
