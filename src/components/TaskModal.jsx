@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { STAGES, TEAM, TASK_TYPES } from '../data.js';
+import TypeBadge, { TYPE_STYLE, TypeIcon } from './TypeBadge.jsx';
 
 const label = 'mb-1 block font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted';
 const input =
@@ -33,9 +34,12 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
         onMouseDown={(e) => e.stopPropagation()}
         className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface-card p-6 shadow-2xl"
       >
-        <header className="mb-5 flex items-start justify-between gap-4">
+        <header className={`-mx-6 -mt-6 mb-5 flex items-start justify-between gap-4 rounded-t-2xl border-t-4 px-6 pt-5 ${draft.type === 'bug' ? 'border-bug' : 'border-feature'}`}>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{isNew ? 'New task' : task.id}</p>
+            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-ink-muted">
+              <TypeBadge type={draft.type} />
+              {isNew ? 'New task' : task.id}
+            </p>
             <h2 className="font-heading text-xl font-semibold text-ink">{isNew ? 'What are we building?' : 'Edit task'}</h2>
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-1 text-ink-muted hover:bg-surface-page" aria-label="Close">
@@ -55,12 +59,28 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
           </div>
 
           <div>
-            <label className={label} htmlFor="type">Type</label>
-            <select id="type" className={input} value={draft.type} onChange={set('type')}>
-              {TASK_TYPES.map((t) => (
-                <option key={t} value={t}>{t === 'feature' ? 'Feature' : 'Bug'}</option>
-              ))}
-            </select>
+            <span className={label}>Type</span>
+            <div className="flex gap-2" role="radiogroup" aria-label="Type">
+              {TASK_TYPES.map((t) => {
+                const s = TYPE_STYLE[t];
+                const on = draft.type === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setDraft((d) => ({ ...d, type: t }))}
+                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                      on ? `${s.solid} border-transparent text-white` : `border-black/10 ${s.text} ${s.hover}`
+                    }`}
+                  >
+                    <TypeIcon type={t} />
+                    {s.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div>
