@@ -1,9 +1,19 @@
+import { useState } from 'react';
+
 // M7 task-owner — consistent avatar per teammate.
+// Photo first (GitHub profile picture); falls back to coloured initials if offline or the image fails.
 const MEMBER_STYLE = {
-  Manthan: 'bg-brand-primary text-white',
-  Claude: 'bg-[#D97757] text-white',
+  Manthan: 'bg-brand-primary text-ink',
+  Claude: 'bg-pastel-yellow text-ink',
   Cursor: 'bg-ink text-white',
-  ChatGPT: 'bg-[#10A37F] text-white',
+  ChatGPT: 'bg-pastel-mint text-ink',
+};
+
+const MEMBER_PHOTO = {
+  Manthan: 'https://github.com/Manthan3932.png?size=80',
+  Claude: 'https://github.com/anthropics.png?size=80',
+  Cursor: 'https://github.com/cursor.png?size=80',
+  ChatGPT: 'https://github.com/openai.png?size=80',
 };
 
 export function initials(name = '') {
@@ -13,11 +23,26 @@ export function initials(name = '') {
 }
 
 export default function Avatar({ name, size = 'sm' }) {
+  const [broken, setBroken] = useState(false);
   const dims = size === 'lg' ? 'h-9 w-9 text-sm' : 'h-6 w-6 text-[10px]';
+  const photo = MEMBER_PHOTO[name];
+
+  if (photo && !broken) {
+    return (
+      <img
+        src={photo}
+        alt={name}
+        title={name}
+        onError={() => setBroken(true)}
+        className={`shrink-0 rounded-full border-2 border-ink bg-white object-cover ${dims}`}
+      />
+    );
+  }
+
   return (
     <span
       title={name}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-semibold ring-2 ring-white ${dims} ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-bold border-2 border-ink ${dims} ${
         MEMBER_STYLE[name] ?? 'bg-ink-muted text-white'
       }`}
     >

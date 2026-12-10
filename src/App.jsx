@@ -4,7 +4,6 @@ import Board from './components/Board.jsx';
 import TaskModal from './components/TaskModal.jsx';
 import TeamStrip from './components/TeamStrip.jsx';
 import Toast from './components/Toast.jsx';
-import DueLegend from './components/DueLegend.jsx';
 import AnchorBoard, { DEFAULT_ANCHORS } from './components/AnchorBoard.jsx';
 import PilotMode from './components/PilotMode.jsx';
 import { chime } from './sound.js';
@@ -124,23 +123,24 @@ export default function App() {
     <div className="min-h-screen px-6 py-6">
       <header className="mb-6 flex items-end justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-semibold text-ink">
-            Prompt<span className="text-brand-primary">Pilot</span>
-            <span className="ml-1 inline-block h-2 w-2 rounded-full bg-brand-accent align-middle" />
+          <h1 className="font-heading text-3xl font-bold tracking-tight text-ink">
+            Prompt
+            <span className="ml-1 inline-block -rotate-2 rounded-sm border-2 border-ink bg-brand-primary px-2 shadow-brutal-sm">Pilot</span>
+            <span className="ml-2 inline-block h-3 w-3 rounded-full border-2 border-ink bg-brand-accent align-middle" />
           </h1>
-          <p className="text-sm text-ink-muted">Every task remembers the prompt that built it.</p>
+          <p className="mt-1 text-sm font-medium text-ink-muted">Every task remembers the prompt that built it.</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setPilot(true)}
             title="Spotlight the most urgent task (P)"
-            className="flex items-center gap-2 rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-brand-accent/60"
+            className="flex items-center gap-2 rounded-md border-2 border-ink bg-ink px-4 py-2 text-sm font-bold text-white shadow-brutal transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-brand-accent" />
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-brand-accent" />
             Pilot Mode
-            <kbd className="rounded bg-white/15 px-1 font-mono text-[10px]">P</kbd>
+            <kbd className="rounded-sm bg-brand-accent px-1 font-mono text-[10px] text-ink">P</kbd>
           </button>
-          <button onClick={openNew} title="New task (N)" className="rounded-lg bg-brand-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-brand-primary/90 focus:outline-none focus:ring-2 focus:ring-brand-primary/40">
+          <button onClick={openNew} title="New task (N)" className="rounded-md border-2 border-ink bg-brand-primary px-4 py-2 text-sm font-bold text-ink shadow-brutal transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent">
             + New task
           </button>
         </div>
@@ -150,7 +150,6 @@ export default function App() {
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <TeamStrip tasks={tasks} />
-        <DueLegend />
       </div>
 
       <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} onCopied={notify} onMove={moveTask} flashId={flashId} now={now} />

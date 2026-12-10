@@ -1,6 +1,6 @@
 # PromptPilot — Design
 
-**Status:** Filled in by Manthan Makwana (@Manthan3932) · `design-done`.
+**Status:** Filled in by Manthan Makwana (@Manthan3932) · `design-done` · v2 theme "Neo-brutal" chosen after the build.
 
 **Why this file exists.** This tracker is your tool. It should look like *your* tool — not a generic Kanban with default Tailwind blue. Every token below is already in `tailwind.config.js`.
 
@@ -8,17 +8,18 @@
 
 ## 1. Mood / vibe
 
-**A calm night-shift cockpit: focused and quiet, with one warm signal light telling you what to do next.**
+**A friendly paper notebook with a bold marker: cream pages, thick black outlines, one coral highlight on what matters.**
 
 References that capture the vibe:
 
-- Linear's issue board: dense, calm, keyboard-first.
-- Raycast: violet-on-ink branding, a single strong accent.
-- A pilot's checklist: labels in monospace, status as small lights.
+- Neo-brutalist dashboards on Behance (flat pastels, hard offset shadows).
+- Gumroad / Figma community UI: playful, honest borders, no gradients.
+- A sticky-note wall: each card reads at a glance.
 
 Anti-references — what we are explicitly **not** trying to look like:
 
-- Trello's default blue, or any "corporate dashboard" with heavy shadows and gradients.
+- Trello's default blue, or any "corporate dashboard" with soft blurry shadows and gradients.
+- Mental overload: no more than one tag row and one footer row per card.
 
 ## 2. Color palette
 
@@ -26,46 +27,49 @@ Anti-references — what we are explicitly **not** trying to look like:
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `#5B3DF5` | Header wordmark, "+" button, focus rings |
-| `brand-accent` | `#F5A524` | Highlights, the "copy" moment, Pilot Mode spotlight |
-| `surface-page` | `#F4F2FA` | Page background |
+| `brand-primary` | `#FF6B4A` (coral) | "Pilot" wordmark sticker, "+ New task" button |
+| `brand-accent` | `#FFE45C` (yellow) | Focus rings, toast, Pilot key, the "copy" moment |
+| `surface-page` | `#FFF4E0` (cream, dotted grid) | Page background |
 | `surface-card` | `#FFFFFF` | Card background |
-| `text-primary` | `#1C1733` | Body text |
-| `text-muted` | `#6E6A85` | Captions, dates, counts |
+| `text-primary` / borders | `#111111` | Body text and every 2 px outline |
+| `text-muted` | `#5C5648` | Captions, dates, counts |
+| Hard shadow | `2–5px 2–5px 0 #111` | Cards, buttons, modal (`shadow-brutal*`) |
+
+Pastels (`pastel-*`): mint `#B8F2D0`, pink `#FFC2D9`, yellow `#FFE45C`, lilac `#D7C8FF` — used for tags and column dots only.
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `#0E9F8E` | Cards tagged `feature` (left accent stripe + ✦ spark icon) |
-| `type-bug` | `#D6457A` | Cards tagged `bug` (left accent stripe + bug icon) |
+| `feature` | `#13A35E` | 6 px left stripe + mint "✦ Feature" pill |
+| `bug` | `#E8356F` | 6 px left stripe + pink "Bug" pill with bug icon |
 
 ### Due-date states (M8 `due-tint`)
 
-| Token | Hex | When used |
+| State | Card | Chip |
 |---|---|---|
-| `due-safe` | `#3E9B6A` | More than 2 days out (also: no due date or 1–2 days out stays calm) |
-| `due-warning` | `#E8930C` | Less than 24 hours |
-| `due-overdue` | `#D92D20` | Past due |
-| `due-neutral` | `#A3A0B5` | Done (overrides date) |
+| More than 24 h | white | mint "in 5d" |
+| Less than 24 h | soft yellow | yellow "due today" |
+| Past due | soft coral | red "⚠ 2d overdue" |
+| Done | stone, faded | plain date, title struck through |
 
 ## 3. Typography
 
 | Role | Font | Why |
 |---|---|---|
-| Heading | Space Grotesk | Slightly technical and quirky, so the tool feels made by a vibecoder, not a bank. |
-| Body | Inter | Highly legible at 12–14 px on dense cards. |
-| Monospace (tags, badges, code) | JetBrains Mono | Task IDs, badges and prompt context read like code, because they are. |
-
-Sizes: page title 24 px semibold · section header 12 px semibold uppercase mono · card title 14 px medium · body 14 px · caption 12 px muted.
+| Heading | Space Grotesk | Quirky and bold; fits the sticker wordmark. |
+| Body | Inter | Highly legible at 11–14 px on dense cards. |
+| Monospace | JetBrains Mono | Counts, IDs and prompt context read like code. |
 
 ## 4. Component principles
 
-- **Cards:** White, 1 px border, a 4 px left stripe in the task-type color; the due-state shows as a soft tinted ring, shadow only on hover.
-- **Buttons:** Solid brand-primary fill for the one main action, quiet ghost buttons for everything else, rounded-lg, never a gradient.
-- **Modal:** Centered, max-w-2xl, ink backdrop at 50 % opacity with a light blur; two columns so the Context field gets real space.
-- **Empty states:** Dashed border, muted text, a short encouraging line — never sad.
-- **Drag affordance:** Cards can be dragged between columns (secret sauce); the target column glows violet while hovered. The status dropdown still works for keyboard users.
+- **Cards:** three rows only — title · tags (type + due) · footer (owner photo + name | Context + hand-off icon). 2 px black border, small hard shadow that grows on hover.
+- **Avatars:** GitHub profile photo per teammate, falling back to coloured initials if it fails to load.
+- **Columns:** no box, just a faint tray with a coloured dot, the name and the count.
+- **Buttons:** black or coral fill, 2 px border, hard shadow; press = shadow disappears.
+- **Modal:** cream sheet, 2 px border, 8 px hard shadow; two columns so Context gets real space.
+- **Deliverables:** one slim row of four link slots; a slot turns mint when filled.
+- **Drag affordance:** target column turns yellow with a dashed outline.
 
 ## 5. Voice / microcopy
 
@@ -80,15 +84,14 @@ Sizes: page title 24 px semibold · section header 12 px semibold uppercase mono
 ## 6. Logo / wordmark
 
 - **Product name:** PromptPilot (matches PRD §11)
-- **Wordmark style:** "Prompt" in text-primary + "Pilot" in brand-primary, Space Grotesk semibold, with a small amber dot as the signal light.
+- **Wordmark style:** "Prompt" in black + "Pilot" on a slightly tilted coral sticker with a black border, plus a small yellow signal dot.
 
 ## 7. Out of scope (this hackathon)
 
 - A dark mode toggle. Light mode only.
-- Multiple themes.
-- Animations beyond short fades / slides on toasts and the Pilot Mode spotlight.
-- A custom icon set — inline SVG icons only.
+- Multiple switchable themes.
+- Animations beyond short toasts, the hand-off wiggle and the Pilot Mode spotlight.
 
 ---
 
-*DESIGN.md version: PromptPilot v1*
+*DESIGN.md version: PromptPilot v2 (Neo-brutal)*

@@ -1,11 +1,12 @@
 // M8 due-tint — derive a visual state from the existing dueDate. No new field.
+// Theme F · Neo-brutal: each state is a flat pastel fill + a solid black chip.
 
 export const DUE_STYLE = {
-  safe: { label: 'On track', card: 'bg-due-safe/[0.06] ring-1 ring-due-safe/30', chip: 'bg-due-safe/15 text-due-safe', dot: 'bg-due-safe' },
-  warning: { label: 'Due < 24h', card: 'bg-due-warning/10 ring-2 ring-due-warning/60', chip: 'bg-due-warning/15 text-due-warning', dot: 'bg-due-warning' },
-  overdue: { label: 'Past due', card: 'bg-due-overdue/10 ring-2 ring-due-overdue/70', chip: 'bg-due-overdue text-white', dot: 'bg-due-overdue' },
-  neutral: { label: 'Done', card: 'bg-white opacity-75 ring-1 ring-due-neutral/30', chip: 'bg-due-neutral/15 text-due-neutral', dot: 'bg-due-neutral' },
-  none: { label: 'No date', card: '', chip: 'bg-surface-page text-ink-muted', dot: 'bg-ink-muted/30' },
+  safe: { label: 'On track', card: 'bg-white', chip: 'bg-pastel-mint text-ink', dot: 'bg-due-safe' },
+  warning: { label: 'Due < 24h', card: 'bg-[#FFFBE6]', chip: 'bg-pastel-yellow text-ink', dot: 'bg-due-warning' },
+  overdue: { label: 'Past due', card: 'bg-[#FFF1EE]', chip: 'bg-due-overdue text-white', dot: 'bg-due-overdue' },
+  neutral: { label: 'Done', card: 'bg-[#F6F3EC] opacity-70', chip: 'bg-transparent text-ink-muted', dot: 'bg-due-neutral' },
+  none: { label: 'No date', card: 'bg-white', chip: 'bg-transparent text-ink-muted', dot: 'bg-ink/30' },
 };
 
 /** Hours until the end of the due day (local time). */

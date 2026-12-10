@@ -32,21 +32,21 @@ function AnchorCard({ anchor, onChange }) {
   };
 
   return (
-    <div className={`flex flex-col gap-2 rounded-xl bg-white p-3 ring-1 transition ${filled ? 'ring-due-safe/40' : 'ring-black/5'}`}>
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-sm font-medium text-ink">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-brand-primary" aria-hidden="true">
+    <div className={`flex items-center gap-2 rounded-md border-2 border-ink px-2.5 py-1.5 transition ${filled ? 'bg-pastel-mint' : 'bg-white'}`}>
+      <div className="flex shrink-0 items-center gap-1.5">
+        <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-ink" aria-hidden="true">
             <path d={ICONS[anchor.id]} />
           </svg>
           {anchor.label}
         </span>
         <span
-          className={`h-3 w-3 rounded-full border-2 ${filled ? 'border-due-safe bg-due-safe' : 'border-ink-muted/40 bg-transparent'}`}
+          className={`h-2.5 w-2.5 rounded-full border-2 border-ink ${filled ? 'bg-due-safe' : 'bg-transparent'}`}
           title={filled ? 'Link added' : 'No link yet'}
           aria-label={filled ? `${anchor.label}: link added` : `${anchor.label}: empty`}
         />
       </div>
-      <div className="flex items-center gap-1.5">
+      <div className="flex min-w-0 flex-1 items-center gap-1.5">
         <input
           type="url"
           inputMode="url"
@@ -56,10 +56,10 @@ function AnchorCard({ anchor, onChange }) {
           onChange={(e) => setValue(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="min-w-0 flex-1 rounded-lg border border-black/10 bg-surface-page px-2 py-1 font-mono text-[11px] text-ink outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+          className="min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-1.5 py-0.5 text-[11px] placeholder:text-ink-muted/60 hover:border-ink/20 text-ink outline-none focus:border-ink focus:bg-white"
         />
         {filled && (
-          <a href={anchor.url} target="_blank" rel="noreferrer" className="rounded-md px-1.5 py-1 text-xs text-brand-primary hover:bg-brand-primary/10" title="Open link">
+          <a href={anchor.url} target="_blank" rel="noreferrer" className="rounded-sm border-2 border-ink bg-white px-1.5 text-xs font-bold text-ink hover:bg-brand-accent" title="Open link">
             ↗
           </a>
         )}
@@ -71,10 +71,10 @@ function AnchorCard({ anchor, onChange }) {
 export default function AnchorBoard({ anchors, onChange }) {
   const done = anchors.filter((a) => a.url).length;
   return (
-    <section className="mb-5 rounded-2xl bg-brand-primary/[0.06] p-3 ring-1 ring-brand-primary/10" aria-label="Final project deliverables">
-      <header className="mb-2 flex items-center justify-between px-1">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-primary">Final deliverables</h2>
-        <span className="font-mono text-xs text-ink-muted">{done}/4 anchored</span>
+    <section className="mb-6" aria-label="Final project deliverables">
+      <header className="mb-2 flex items-center gap-2 px-1">
+        <h2 className="font-heading text-sm font-bold text-ink">Final deliverables</h2>
+        <span className="font-mono text-xs text-ink-muted">{done}/4</span>
       </header>
       <div className="grid grid-cols-4 gap-3">
         {anchors.map((a) => (

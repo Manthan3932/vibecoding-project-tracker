@@ -26,13 +26,30 @@ export default function CopyContextButton({ task, onCopied, variant = 'card' }) 
     }
   };
 
-  const base =
-    variant === 'modal'
-      ? 'gap-1.5 rounded-lg border border-brand-accent/60 bg-brand-accent/10 px-3 py-2 text-sm font-medium text-ink hover:bg-brand-accent/25'
-      : 'gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-ink-muted hover:bg-brand-accent/20 hover:text-ink';
+  if (variant === 'card') {
+    // Icon-only on cards to keep them quiet; the label lives in the tooltip + aria-label.
+    return (
+      <button
+        type="button"
+        onClick={copy}
+        onKeyDown={(e) => e.stopPropagation()}
+        aria-label="Copy Context"
+        title="Copy Context — paste into your AI"
+        className={`flex h-7 items-center gap-1 rounded px-1.5 text-[11px] font-semibold transition hover:bg-ink/10 hover:text-ink ${done ? 'bg-pastel-mint text-ink' : ''}`}
+      >
+        {done ? '✓ Copied' : (<><CopyIcon className="h-3.5 w-3.5" /> Context</>)}
+      </button>
+    );
+  }
 
   return (
-    <button type="button" onClick={copy} onKeyDown={(e) => e.stopPropagation()} className={`inline-flex items-center transition ${base}`} title="Copy task + context as an AI prompt">
+    <button
+      type="button"
+      onClick={copy}
+      onKeyDown={(e) => e.stopPropagation()}
+      className="inline-flex items-center gap-1.5 rounded-md border-2 border-ink bg-brand-accent px-3 py-1.5 text-sm font-bold text-ink shadow-brutal-sm transition hover:-translate-y-0.5 hover:shadow-brutal"
+      title="Copy task + context as an AI prompt"
+    >
       <CopyIcon />
       {done ? 'Copied!' : 'Copy Context'}
     </button>
