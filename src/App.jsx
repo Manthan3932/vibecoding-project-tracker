@@ -5,6 +5,7 @@ import TaskModal from './components/TaskModal.jsx';
 import TeamStrip from './components/TeamStrip.jsx';
 import Toast from './components/Toast.jsx';
 import DueLegend from './components/DueLegend.jsx';
+import AnchorBoard, { DEFAULT_ANCHORS } from './components/AnchorBoard.jsx';
 
 export { STAGES, TEAM };
 
@@ -64,6 +65,13 @@ export default function App() {
     closeModal();
   };
 
+  // M11 project-deliverables
+  const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', DEFAULT_ANCHORS);
+  const updateAnchor = (id, url) => {
+    setAnchors((all) => all.map((a) => (a.id === id ? { ...a, url } : a)));
+    if (url) notify('Deliverable anchored.');
+  };
+
   // M8 due-tint — re-evaluate once a minute so colors update by themselves.
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
@@ -99,6 +107,8 @@ export default function App() {
           + New task
         </button>
       </header>
+
+      <AnchorBoard anchors={anchors} onChange={updateAnchor} />
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <TeamStrip tasks={tasks} />
