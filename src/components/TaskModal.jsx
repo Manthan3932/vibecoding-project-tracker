@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { STAGES, TEAM, TASK_TYPES } from '../data.js';
 import TypeBadge, { TYPE_STYLE, TypeIcon } from './TypeBadge.jsx';
+import Avatar from './Avatar.jsx';
 
 const label = 'mb-1 block font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted';
 const input =
@@ -93,12 +94,15 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
           </div>
 
           <div>
-            <label className={label} htmlFor="assignee">Assignee</label>
+            <label className={label} htmlFor="assignee">Assignee · hand off to…</label>
+            <div className="flex items-center gap-2">
+            <Avatar name={draft.assignee} size="lg" />
             <select id="assignee" className={input} value={draft.assignee} onChange={set('assignee')}>
               {TEAM.map((m) => (
                 <option key={m} value={m}>{m}</option>
               ))}
             </select>
+            </div>
           </div>
 
           <div>

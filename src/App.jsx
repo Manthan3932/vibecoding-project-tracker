@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { STAGES, TEAM, seedTasks, makeTask } from './data.js';
 import Board from './components/Board.jsx';
 import TaskModal from './components/TaskModal.jsx';
+import TeamStrip from './components/TeamStrip.jsx';
+import Toast from './components/Toast.jsx';
 
 export { STAGES, TEAM };
 
@@ -61,6 +63,20 @@ export default function App() {
     closeModal();
   };
 
+  // Toasts (M7 handoff, M10 copy).
+  const [toast, setToast] = useState(null);
+  const notify = useCallback((message) => setToast({ message, id: Date.now() }), []);
+  const clearToast = useCallback(() => setToast(null), []);
+
+  // M7 task-owner — reassign + visual acknowledgement.
+  const [flashId, setFlashId] = useState(null);
+  const handoff = (id, name) => {
+    setTasks((all) => all.map((t) => (t.id === id ? { ...t, assignee: name } : t)));
+    setFlashId(id);
+    setTimeout(() => setFlashId((f) => (f === id ? null : f)), 1900);
+    notify(`Handed off to ${name}. They've got it.`);
+  };
+
   return (
     <div className="min-h-screen px-6 py-6">
       <header className="mb-6 flex items-end justify-between">
@@ -76,7 +92,9 @@ export default function App() {
         </button>
       </header>
 
-      <Board tasks={tasks} onOpen={openEdit} />
+      <TeamStrip tasks={tasks} />
+
+      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} flashId={flashId} />
 
       {editing && (
         <TaskModal
@@ -88,6 +106,8 @@ export default function App() {
           onClose={closeModal}
         />
       )}
+
+      <Toast toast={toast} onDone={clearToast} />
     </div>
   );
 }
