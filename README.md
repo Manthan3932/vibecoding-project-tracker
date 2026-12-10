@@ -1,5 +1,7 @@
 # Vibecoding Project Tracker — Hackathon Starter
 
+> **Fork by [@Manthan3932](https://github.com/Manthan3932)** · UXDM VibeCoding Hackathon WS26/27
+
 You're forking this repo as the starting point for the **UXDM Hackathon 2026**. The goal of the hackathon is to ship a Vibecoding Project Tracker in ~3 hours: a Kanban-style tool that tracks your vibecoding tasks and stores the prompts that produced them.
 
 This starter gives you:
