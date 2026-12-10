@@ -1,4 +1,5 @@
 // Shared constants, the locked Task model helpers and the seed board.
+import { CONTEXT_TEMPLATE } from './context.js';
 
 // The four columns of the board, in render order (PRD §7).
 export const STAGES = [
@@ -37,6 +38,10 @@ export function makeTask(fields = {}) {
     assignee: TEAM[0],
     dueDate: null,
     createdDate: isoDate(0),
+    // M9 task-context
+    context: CONTEXT_TEMPLATE,
+    contextTool: null,
+    contextUpdatedAt: null,
     ...fields,
   };
 }
@@ -63,6 +68,22 @@ export function seedTasks() {
       assignee: 'Cursor',
       dueDate: isoDate(0),
       createdDate: isoDate(-3),
+      contextTool: 'Cursor',
+      contextUpdatedAt: new Date(Date.now() - 2 * 36e5).toISOString(),
+      context: `## Context
+
+**Background**
+On phones narrower than 400px the burger icon sits on top of the logo in \`Header.jsx\`.
+
+**Constraints**
+- Tailwind only, no new CSS files.
+- Desktop nav must not change.
+
+**Tried so far**
+Asked Cursor: "make the header responsive" — it rewrote the whole header and broke the desktop links.
+
+**Pick up**
+Only change the flex layout below the \`sm\` breakpoint: logo left, burger right, \`gap-4\`.`,
     }),
     makeTask({
       id: 'seed-3',

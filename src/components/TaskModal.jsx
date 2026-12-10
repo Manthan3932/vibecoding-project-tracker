@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { STAGES, TEAM, TASK_TYPES } from '../data.js';
 import TypeBadge, { TYPE_STYLE, TypeIcon } from './TypeBadge.jsx';
 import Avatar from './Avatar.jsx';
+import { CONTEXT_TOOLS, renderMarkdown, timeAgo } from '../context.js';
 
 const label = 'mb-1 block font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted';
 const input =
@@ -11,8 +12,15 @@ const input =
  * Add / edit modal. `task` is the draft to edit; `isNew` switches the header + hides delete.
  */
 export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
-  const [draft, setDraft] = useState(task);
+  const [draft, setDraft] = useState(() => ({ context: '', contextTool: null, contextUpdatedAt: null, ...task }));
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
+
+  // M9 — context edits stamp contextUpdatedAt automatically.
+  const setContext = (e) => {
+    const value = e.target.value;
+    setDraft((d) => ({ ...d, context: value, contextUpdatedAt: new Date().toISOString() }));
+  };
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -33,7 +41,7 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
       <form
         onSubmit={submit}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface-card p-6 shadow-2xl"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface-card p-6 shadow-2xl lg:max-w-4xl"
       >
         <header className={`-mx-6 -mt-6 mb-5 flex items-start justify-between gap-4 rounded-t-2xl border-t-4 px-6 pt-5 ${draft.type === 'bug' ? 'border-bug' : 'border-feature'}`}>
           <div>
@@ -111,6 +119,55 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose }) {
           </div>
 
           <p className="col-span-2 font-mono text-xs text-ink-muted">Created {draft.createdDate}</p>
+
+          {/* M9 task-context */}
+          <section className="col-span-2 rounded-xl border border-brand-primary/20 bg-brand-primary/[0.03] p-4">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <label htmlFor="context" className="font-heading text-sm font-semibold text-ink">
+                Context <span className="font-sans text-xs font-normal text-ink-muted">· the briefing your next AI teammate reads</span>
+              </label>
+              <button type="button" onClick={() => setShowPreview((v) => !v)} className="rounded-md px-2 py-1 font-mono text-[11px] text-brand-primary hover:bg-brand-primary/10">
+                {showPreview ? 'Hide preview' : 'Show preview'}
+              </button>
+            </div>
+            <div className={`grid gap-3 ${showPreview ? 'grid-cols-2' : 'grid-cols-1'}`}>
+              <textarea
+                id="context"
+                rows={12}
+                spellCheck={false}
+                className={`${input} font-mono text-[12.5px] leading-relaxed`}
+                value={draft.context}
+                onChange={setContext}
+                placeholder="## Context&#10;**Background** …"
+              />
+              {showPreview && (
+                <div
+                  aria-label="Markdown preview"
+                  className="max-h-[19rem] overflow-y-auto rounded-lg border border-black/5 bg-white px-3 py-2 text-[13px] text-ink"
+                  dangerouslySetInnerHTML={{ __html: renderMarkdown(draft.context) || '<p class="text-ink-muted">Preview appears here.</p>' }}
+                />
+              )}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <label htmlFor="contextTool" className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">AI tool</label>
+                <select
+                  id="contextTool"
+                  className="rounded-lg border border-black/10 bg-white px-2 py-1 text-sm text-ink"
+                  value={draft.contextTool ?? ''}
+                  onChange={(e) => setDraft((d) => ({ ...d, contextTool: e.target.value || null }))}
+                >
+                  <option value="">—</option>
+                  {CONTEXT_TOOLS.map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+              <p className="font-mono text-[11px] text-ink-muted" title={draft.contextUpdatedAt ?? ''}>
+                {draft.contextUpdatedAt ? `last updated ${timeAgo(draft.contextUpdatedAt)}` : 'not edited yet'}
+              </p>
+            </div>
+          </section>
         </div>
 
         <footer className="mt-6 flex items-center justify-between gap-3 border-t border-black/5 pt-4">
