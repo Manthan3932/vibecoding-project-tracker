@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colours as RGB triplets so Tailwind opacity (bg-glass/60) still works. */
+:root {
+  --ink: 30 34 53;
+  --ink-muted: 107 112 136;
+  --glass: 255 255 255;
+  --edge: 255 255 255;
+  --surface-page: 246 247 251;
+  --stone: 238 240 245;
+  color-scheme: light;
+}
+.dark {
+  --ink: 236 238 248;
+  --ink-muted: 158 164 190;
+  --glass: 30 34 56;
+  --edge: 120 130 175;
+  --surface-page: 22 25 42;
+  --stone: 52 57 84;
+  color-scheme: dark;
+}
+
 html, body, #root {
   height: 100%;
 }
@@ -16,5 +36,15 @@ body {
     radial-gradient(42rem 34rem at 85% 95%, rgba(120, 214, 180, 0.5), transparent 60%),
     radial-gradient(38rem 30rem at 12% 92%, rgba(130, 190, 255, 0.5), transparent 60%);
   background-attachment: fixed;
-  color: #1e2235;            /* text-primary */
+  color: rgb(var(--ink));
+  transition: background-color 300ms ease;
+}
+
+.dark body {
+  background-color: #0d0f1e;
+  background-image:
+    radial-gradient(40rem 32rem at 8% 10%, rgba(255, 107, 87, 0.35), transparent 60%),
+    radial-gradient(36rem 30rem at 92% 6%, rgba(140, 110, 255, 0.4), transparent 60%),
+    radial-gradient(42rem 34rem at 85% 95%, rgba(40, 190, 150, 0.3), transparent 60%),
+    radial-gradient(38rem 30rem at 12% 92%, rgba(60, 130, 255, 0.35), transparent 60%);
 }

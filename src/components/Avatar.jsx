@@ -5,7 +5,7 @@ import { useState } from 'react';
 const MEMBER_STYLE = {
   Manthan: 'bg-brand-primary text-ink',
   Claude: 'bg-pastel-yellow text-ink',
-  Cursor: 'bg-ink text-white',
+  Cursor: 'bg-night text-white',
   ChatGPT: 'bg-pastel-mint text-ink',
 };
 
@@ -34,7 +34,7 @@ export default function Avatar({ name, size = 'sm' }) {
         alt={name}
         title={name}
         onError={() => setBroken(true)}
-        className={`shrink-0 rounded-full bg-white object-cover ring-2 ring-white shadow-brutal-sm ${dims}`}
+        className={`shrink-0 rounded-full bg-glass object-cover ring-2 ring-glass shadow-brutal-sm ${dims}`}
       />
     );
   }
@@ -42,7 +42,7 @@ export default function Avatar({ name, size = 'sm' }) {
   return (
     <span
       title={name}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-bold ring-2 ring-white ${dims} ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-bold ring-2 ring-glass ${dims} ${
         MEMBER_STYLE[name] ?? 'bg-ink-muted text-white'
       }`}
     >

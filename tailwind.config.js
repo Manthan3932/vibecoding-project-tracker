@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 // Tokens from DESIGN.md §2 and §3 (PromptPilot).
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
@@ -10,15 +11,18 @@ export default {
           primary: '#FF6B57', // coral
           accent: '#FFD66B',  // butter
         },
+        // These switch between light and dark mode (CSS variables in index.css).
         surface: {
-          page: '#F6F7FB',
-          card: '#FFFFFF',
-          side: '#BFDFFB',    // sidebar sky
+          page: 'rgb(var(--surface-page) / <alpha-value>)',
+          card: 'rgb(var(--glass) / <alpha-value>)',
         },
         ink: {
-          DEFAULT: '#1E2235',
-          muted: '#6B7088',
+          DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+          muted: 'rgb(var(--ink-muted) / <alpha-value>)',
         },
+        glass: 'rgb(var(--glass) / <alpha-value>)', // frosted panels: white in light, deep navy in dark
+        edge: 'rgb(var(--edge) / <alpha-value>)',   // glass borders
+        night: '#1E2235',                            // fixed dark text on pastel pills
         pastel: {
           mint: '#C9F0DE',
           pink: '#FFD6DC',
@@ -27,7 +31,7 @@ export default {
           lilac: '#DED7FA',
           peach: '#FFDCC2',
           sky: '#CFE6FD',
-          stone: '#EEF0F5',
+          stone: 'rgb(var(--stone) / <alpha-value>)',
         },
         // M6 tag-style
         feature: '#25A86F',

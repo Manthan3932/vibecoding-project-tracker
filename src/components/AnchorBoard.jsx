@@ -32,7 +32,7 @@ function AnchorCard({ anchor, onChange }) {
   };
 
   return (
-    <div className={`flex items-center gap-2 rounded-2xl border border-white/70 px-3 py-2 shadow-brutal-sm backdrop-blur-md transition ${filled ? 'bg-pastel-mint/70' : 'bg-white/55'}`}>
+    <div className={`flex items-center gap-2 rounded-2xl border border-edge/70 px-3 py-2 shadow-brutal-sm backdrop-blur-md transition ${filled ? 'bg-pastel-mint/70 dark:bg-due-safe/25' : 'bg-glass/55'}`}>
       <div className="flex shrink-0 items-center gap-1.5">
         <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-ink" aria-hidden="true">
@@ -56,10 +56,10 @@ function AnchorCard({ anchor, onChange }) {
           onChange={(e) => setValue(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-1.5 py-0.5 text-[11px] placeholder:text-ink-muted/60 hover:border-ink/10 text-ink outline-none focus:border-brand-primary/40 focus:bg-white"
+          className="min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-1.5 py-0.5 text-[11px] placeholder:text-ink-muted/60 hover:border-ink/10 text-ink outline-none focus:border-brand-primary/40 focus:bg-glass"
         />
         {filled && (
-          <a href={anchor.url} target="_blank" rel="noreferrer" className="rounded-full bg-white px-2 text-xs font-bold text-ink shadow-brutal-sm hover:bg-pastel-yellow" title="Open link">
+          <a href={anchor.url} target="_blank" rel="noreferrer" className="rounded-full bg-glass px-2 text-xs font-bold text-ink shadow-brutal-sm hover:bg-pastel-yellow" title="Open link">
             ↗
           </a>
         )}

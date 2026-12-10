@@ -68,6 +68,15 @@ export default function App() {
 
   // M12 secret-sauce — drag-to-move + Pilot Mode.
   const [pilot, setPilot] = useState(false);
+
+  // Light / dark mode — follows the system the first time, then remembers the choice.
+  const [theme, setTheme] = useLocalStorage('vibetracker.theme', () =>
+    window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+  );
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
   const moveTask = (id, status) => {
     const task = tasks.find((t) => t.id === id);
     if (!task || task.status === status) return;
@@ -121,9 +130,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen p-4 lg:px-[2cm] lg:py-8">
-      <div className="flex min-h-[calc(100vh-4rem)] overflow-hidden rounded-[32px] border border-white/60 bg-white/35 shadow-[0_30px_80px_-30px_rgba(30,34,53,0.35)] backdrop-blur-2xl">
+      <div className="flex min-h-[calc(100vh-4rem)] overflow-hidden rounded-[32px] border border-edge/60 bg-glass/35 shadow-[0_30px_80px_-30px_rgba(30,34,53,0.35)] backdrop-blur-2xl">
         <div className="min-w-0 flex-1 px-6 py-7 lg:px-9">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/60 pb-6">
+          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-edge/60 pb-6">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-primary text-white shadow-glow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
@@ -147,11 +156,23 @@ export default function App() {
               <button
                 onClick={() => setPilot(true)}
                 title="Spotlight the most urgent task (P)"
-                className="flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-4 py-2.5 backdrop-blur-md text-sm font-bold text-ink shadow-brutal transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-primary/30"
+                className="flex items-center gap-2 rounded-full border border-edge/70 bg-glass/60 px-4 py-2.5 backdrop-blur-md text-sm font-bold text-ink shadow-brutal transition hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-primary/30"
               >
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-brand-primary" />
                 Pilot Mode
                 <kbd className="rounded-md bg-pastel-stone px-1.5 font-mono text-[10px]">P</kbd>
+              </button>
+              <button
+                onClick={toggleTheme}
+                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-edge/70 bg-glass/60 text-ink shadow-brutal backdrop-blur-md transition hover:-translate-y-0.5 hover:rotate-12 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-primary/30"
+              >
+                {theme === 'dark' ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                )}
               </button>
               <button
                 onClick={openNew}

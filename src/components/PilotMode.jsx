@@ -67,12 +67,12 @@ export default function PilotMode({ tasks, now, onClose, onOpen, onMove, onCopie
         </div>
 
         {!task ? (
-          <div className="rounded-2xl bg-white p-10 text-center">
+          <div className="rounded-2xl bg-glass p-10 text-center">
             <p className="font-heading text-2xl font-semibold text-ink">Clear skies. ✈</p>
             <p className="mt-2 text-sm text-ink-muted">Every task is done. Go anchor your deliverables.</p>
           </div>
         ) : (
-          <article className={`overflow-hidden rounded-2xl bg-white shadow-2xl ring-4 ${dueState(task, now) === 'overdue' ? 'ring-due-overdue/70' : dueState(task, now) === 'warning' ? 'ring-due-warning/70' : 'ring-brand-primary/40'}`}>
+          <article className={`overflow-hidden rounded-2xl bg-glass shadow-2xl ring-4 ${dueState(task, now) === 'overdue' ? 'ring-due-overdue/70' : dueState(task, now) === 'warning' ? 'ring-due-warning/70' : 'ring-brand-primary/40'}`}>
             <div className="border-b border-black/5 p-6">
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <TypeBadge type={task.type} />

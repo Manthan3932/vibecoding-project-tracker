@@ -4,10 +4,10 @@ import TaskCard from './TaskCard.jsx';
 
 // Each column: a very light tray + a solid pill header (clay look).
 const COLUMN = {
-  todo: { tray: 'bg-[#EFEBFD]/45', head: 'bg-pastel-lilac/85 text-ink', count: 'bg-white/70' },
-  'in-progress': { tray: 'bg-[#FFECE8]/45', head: 'bg-brand-primary/90 text-white', count: 'bg-white/30 text-white' },
-  review: { tray: 'bg-[#FFF2E6]/45', head: 'bg-pastel-peach/85 text-ink', count: 'bg-white/70' },
-  done: { tray: 'bg-[#E7F7EF]/45', head: 'bg-[#A9E7CB]/85 text-ink', count: 'bg-white/70' },
+  todo: { tray: 'bg-[#EFEBFD]/45 dark:bg-[#8C7BFF]/10', head: 'bg-pastel-lilac/85 text-night', count: 'bg-white/70 text-night' },
+  'in-progress': { tray: 'bg-[#FFECE8]/45 dark:bg-[#FF6B57]/10', head: 'bg-brand-primary/90 text-white', count: 'bg-white/30 text-white' },
+  review: { tray: 'bg-[#FFF2E6]/45 dark:bg-[#FFB37A]/10', head: 'bg-pastel-peach/85 text-night', count: 'bg-white/70 text-night' },
+  done: { tray: 'bg-[#E7F7EF]/45 dark:bg-[#3CCB91]/10', head: 'bg-[#A9E7CB]/85 text-night', count: 'bg-white/70 text-night' },
 };
 
 export default function Board({ tasks, onOpen, onHandoff, onCopied, onMove, flashId, now }) {
@@ -38,11 +38,11 @@ export default function Board({ tasks, onOpen, onHandoff, onCopied, onMove, flas
             }}
             onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setOverStage(null)}
             onDrop={drop(stage.id)}
-            className={`flex min-h-[26rem] flex-col rounded-3xl border border-white/50 p-2.5 backdrop-blur-xl transition ${COLUMN[stage.id].tray} ${
+            className={`flex min-h-[26rem] flex-col rounded-3xl border border-edge/50 p-2.5 backdrop-blur-xl transition ${COLUMN[stage.id].tray} ${
               isOver ? 'ring-4 ring-brand-primary/30' : ''
             }`}
           >
-            <header className={`mb-3 flex items-center justify-between rounded-2xl border border-white/50 px-4 py-2.5 shadow-clay backdrop-blur-md ${COLUMN[stage.id].head}`}>
+            <header className={`mb-3 flex items-center justify-between rounded-2xl border border-edge/50 px-4 py-2.5 shadow-clay backdrop-blur-md ${COLUMN[stage.id].head}`}>
               <h2 className="font-heading text-base font-bold">{stage.label}</h2>
               <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-xs font-bold ${COLUMN[stage.id].count}`}>{columnTasks.length}</span>
             </header>

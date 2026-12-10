@@ -7,7 +7,7 @@ import CopyContextButton from './CopyContextButton.jsx';
 
 const label = 'mb-1 block font-mono text-[11px] font-medium uppercase tracking-wider text-ink-muted';
 const input =
-  'w-full rounded-xl border border-ink/10 bg-white px-3 py-2 text-sm text-ink outline-none focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/15';
+  'w-full rounded-xl border border-ink/10 bg-glass px-3 py-2 text-sm text-ink outline-none focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/15';
 
 /**
  * Add / edit modal. `task` is the draft to edit; `isNew` switches the header + hides delete.
@@ -42,7 +42,7 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose, onCo
       <form
         onSubmit={submit}
         onMouseDown={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/70 bg-white/75 p-6 shadow-brutal-lg backdrop-blur-2xl lg:max-w-4xl"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-edge/70 bg-glass/75 p-6 shadow-brutal-lg backdrop-blur-2xl lg:max-w-4xl"
       >
         <header className={`-mx-6 -mt-6 mb-5 flex items-start justify-between gap-4 rounded-t-2xl border-t-4 px-6 pt-5 ${draft.type === 'bug' ? 'border-bug' : 'border-feature'}`}>
           <div>
@@ -82,7 +82,7 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose, onCo
                     aria-checked={on}
                     onClick={() => setDraft((d) => ({ ...d, type: t }))}
                     className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                      on ? `${s.solid} border border-transparent font-bold ${s.text} shadow-brutal-sm` : `border border-ink/10 bg-white text-ink-muted ${s.hover}`
+                      on ? `${s.solid} border border-transparent font-bold ${s.text} shadow-brutal-sm` : `border border-ink/10 bg-glass text-ink-muted ${s.hover}`
                     }`}
                   >
                     <TypeIcon type={t} />
@@ -147,7 +147,7 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose, onCo
               {showPreview && (
                 <div
                   aria-label="Markdown preview"
-                  className="max-h-[19rem] overflow-y-auto rounded-lg border border-black/5 bg-white px-3 py-2 text-[13px] text-ink"
+                  className="max-h-[19rem] overflow-y-auto rounded-lg border border-black/5 bg-glass px-3 py-2 text-[13px] text-ink"
                   dangerouslySetInnerHTML={{ __html: renderMarkdown(draft.context) || '<p class="text-ink-muted">Preview appears here.</p>' }}
                 />
               )}
@@ -157,7 +157,7 @@ export default function TaskModal({ task, isNew, onSave, onDelete, onClose, onCo
                 <label htmlFor="contextTool" className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">AI tool</label>
                 <select
                   id="contextTool"
-                  className="rounded-lg border border-black/10 bg-white px-2 py-1 text-sm text-ink"
+                  className="rounded-lg border border-black/10 bg-glass px-2 py-1 text-sm text-ink"
                   value={draft.contextTool ?? ''}
                   onChange={(e) => setDraft((d) => ({ ...d, contextTool: e.target.value || null }))}
                 >

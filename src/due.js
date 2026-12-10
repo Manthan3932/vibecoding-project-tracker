@@ -2,11 +2,11 @@
 // Clay theme: a soft card tint + a pill chip per state.
 
 export const DUE_STYLE = {
-  safe: { label: 'On track', card: 'bg-white/65', chip: 'bg-pastel-mint text-[#1C7A50]', dot: 'bg-due-safe' },
-  warning: { label: 'Due < 24h', card: 'bg-[#FFF4CC]/75', chip: 'bg-pastel-yellow text-[#8A6100]', dot: 'bg-due-warning' },
-  overdue: { label: 'Past due', card: 'bg-[#FFE3DF]/80', chip: 'bg-brand-primary text-white', dot: 'bg-due-overdue' },
-  neutral: { label: 'Done', card: 'bg-white/40 opacity-80', chip: 'bg-white/60 text-ink-muted', dot: 'bg-due-neutral' },
-  none: { label: 'No date', card: 'bg-white/65', chip: 'bg-white/60 text-ink-muted', dot: 'bg-ink/30' },
+  safe: { label: 'On track', card: 'bg-glass/65', chip: 'bg-pastel-mint text-[#1C7A50]', dot: 'bg-due-safe' },
+  warning: { label: 'Due < 24h', card: 'bg-[#FFF4CC]/75 dark:bg-[#E9A800]/15', chip: 'bg-pastel-yellow text-[#8A6100]', dot: 'bg-due-warning' },
+  overdue: { label: 'Past due', card: 'bg-[#FFE3DF]/80 dark:bg-[#FF6B57]/20', chip: 'bg-brand-primary text-white', dot: 'bg-due-overdue' },
+  neutral: { label: 'Done', card: 'bg-glass/40 opacity-80', chip: 'bg-glass/60 text-ink-muted', dot: 'bg-due-neutral' },
+  none: { label: 'No date', card: 'bg-glass/65', chip: 'bg-glass/60 text-ink-muted', dot: 'bg-ink/30' },
 };
 
 /** Hours until the end of the due day (local time). */
