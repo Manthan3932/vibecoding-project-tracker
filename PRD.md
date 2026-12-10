@@ -145,7 +145,7 @@ Fill in:
 
 - **Tracker name:** PromptPilot
 - **Tagline (one sentence):** Every task remembers the prompt that built it.
-- **Tracker URL after deploy:** to be added after the Vercel deploy (Vercel will give it to you)
+- **Tracker URL after deploy:** https://promptpilot-rouge.vercel.app
 
 ## 12. Out of scope (do not build)
 

@@ -4,6 +4,8 @@
 
 ## PromptPilot — every task remembers the prompt that built it
 
+**Live:** https://promptpilot-rouge.vercel.app
+
 | Milestone | What's in this fork |
 |---|---|
 | M4–M5 | Four-column board, add / edit / delete modal, localStorage persistence |
