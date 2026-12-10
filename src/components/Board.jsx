@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { STAGES } from '../data.js';
 import TaskCard from './TaskCard.jsx';
 
-const COLUMN_TINT = {
-  todo: 'bg-pastel-lilac',
-  'in-progress': 'bg-pastel-yellow',
-  review: 'bg-pastel-pink',
-  done: 'bg-pastel-mint',
+// Each column: a very light tray + a solid pill header (clay look).
+const COLUMN = {
+  todo: { tray: 'bg-[#EFEBFD]/45', head: 'bg-pastel-lilac/85 text-ink', count: 'bg-white/70' },
+  'in-progress': { tray: 'bg-[#FFECE8]/45', head: 'bg-brand-primary/90 text-white', count: 'bg-white/30 text-white' },
+  review: { tray: 'bg-[#FFF2E6]/45', head: 'bg-pastel-peach/85 text-ink', count: 'bg-white/70' },
+  done: { tray: 'bg-[#E7F7EF]/45', head: 'bg-[#A9E7CB]/85 text-ink', count: 'bg-white/70' },
 };
 
 export default function Board({ tasks, onOpen, onHandoff, onCopied, onMove, flashId, now }) {
@@ -24,7 +25,7 @@ export default function Board({ tasks, onOpen, onHandoff, onCopied, onMove, flas
 
   return (
     <main className="grid grid-cols-4 gap-4">
-      {STAGES.map((stage) => {
+      {STAGES.map((stage, colIndex) => {
         const columnTasks = tasks.filter((t) => t.status === stage.id);
         const isOver = overStage === stage.id && dragId && tasks.find((t) => t.id === dragId)?.status !== stage.id;
         return (
@@ -37,19 +38,19 @@ export default function Board({ tasks, onOpen, onHandoff, onCopied, onMove, flas
             }}
             onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget) && setOverStage(null)}
             onDrop={drop(stage.id)}
-            className={`flex min-h-[24rem] flex-col rounded-md p-2 transition ${
-              isOver ? 'bg-brand-accent/40 outline-dashed outline-2 outline-ink' : 'bg-black/[0.03]'
+            className={`flex min-h-[26rem] flex-col rounded-3xl border border-white/50 p-2.5 backdrop-blur-xl transition ${COLUMN[stage.id].tray} ${
+              isOver ? 'ring-4 ring-brand-primary/30' : ''
             }`}
           >
-            <header className="mb-3 flex items-center gap-2 px-1 pt-1">
-              <span className={`h-2.5 w-2.5 rounded-full border-2 border-ink ${COLUMN_TINT[stage.id]}`} />
-              <h2 className="font-heading text-sm font-bold text-ink">{stage.label}</h2>
-              <span className="font-mono text-xs text-ink-muted">{columnTasks.length}</span>
+            <header className={`mb-3 flex items-center justify-between rounded-2xl border border-white/50 px-4 py-2.5 shadow-clay backdrop-blur-md ${COLUMN[stage.id].head}`}>
+              <h2 className="font-heading text-base font-bold">{stage.label}</h2>
+              <span className={`flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-xs font-bold ${COLUMN[stage.id].count}`}>{columnTasks.length}</span>
             </header>
-            <div className="flex flex-1 flex-col gap-2">
-              {columnTasks.map((task) => (
+            <div className="flex flex-1 flex-col gap-3">
+              {columnTasks.map((task, i) => (
                 <div
                   key={task.id}
+                  style={{ animationDelay: `${colIndex * 70 + i * 90}ms` }}
                   draggable
                   onDragStart={(e) => {
                     e.dataTransfer.setData('text/plain', task.id);
@@ -60,13 +61,13 @@ export default function Board({ tasks, onOpen, onHandoff, onCopied, onMove, flas
                     setDragId(null);
                     setOverStage(null);
                   }}
-                  className={`cursor-grab active:cursor-grabbing ${dragId === task.id ? 'opacity-40' : ''}`}
+                  className={`animate-cardin cursor-grab transition-transform active:scale-[0.98] active:cursor-grabbing ${dragId === task.id ? 'rotate-2 opacity-40' : ''}`}
                 >
                   <TaskCard task={task} onOpen={onOpen} onHandoff={onHandoff} onCopied={onCopied} flash={flashId === task.id} now={now} />
                 </div>
               ))}
               {columnTasks.length === 0 && (
-                <p className="rounded-md border-2 border-dashed border-ink/50 p-4 text-center text-xs font-medium text-ink-muted">
+                <p className="rounded-2xl border-2 border-dashed border-ink/15 p-4 text-center text-xs font-medium text-ink-muted">
                   {isOver ? 'Drop it here.' : 'Nothing here yet — keep vibing.'}
                 </p>
               )}

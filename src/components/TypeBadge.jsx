@@ -1,8 +1,8 @@
 // M6 tag-style — one source of truth for feature vs. bug styling.
 
 export const TYPE_STYLE = {
-  feature: { label: 'Feature', text: 'text-ink', iconColor: 'text-feature', bg: 'bg-pastel-mint', hover: 'hover:bg-pastel-mint', stripe: 'border-l-feature', solid: 'bg-pastel-mint' },
-  bug: { label: 'Bug', text: 'text-ink', iconColor: 'text-bug', bg: 'bg-pastel-pink', hover: 'hover:bg-pastel-pink', stripe: 'border-l-bug', solid: 'bg-pastel-pink' },
+  feature: { label: 'Feature', text: 'text-[#1C7A50]', iconColor: 'text-feature', bg: 'bg-pastel-mint', hover: 'hover:bg-pastel-mint', stripe: 'border-l-feature', solid: 'bg-pastel-mint' },
+  bug: { label: 'Bug', text: 'text-[#C23A4E]', iconColor: 'text-bug', bg: 'bg-pastel-pink', hover: 'hover:bg-pastel-pink', stripe: 'border-l-bug', solid: 'bg-pastel-pink' },
 };
 
 export function SparkIcon({ className = 'h-3.5 w-3.5' }) {
@@ -29,7 +29,7 @@ export function TypeIcon({ type, className }) {
 export default function TypeBadge({ type }) {
   const s = TYPE_STYLE[type] ?? TYPE_STYLE.feature;
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${s.bg} ${s.text}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${s.bg} ${s.text}`}>
       <TypeIcon type={type} className="h-3 w-3" />
       {s.label}
     </span>

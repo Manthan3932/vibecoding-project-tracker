@@ -22,34 +22,35 @@ export default function TaskCard({ task, onOpen, onHandoff, onCopied, flash, now
       tabIndex={0}
       onClick={() => onOpen(task)}
       onKeyDown={(e) => e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ') && onOpen(task)}
-      className={`group cursor-pointer rounded-md border-2 border-l-[6px] border-ink p-3 text-left shadow-brutal-sm transition hover:-translate-y-0.5 hover:shadow-brutal focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-accent ${type.stripe} ${due.card} ${
+      className={`group cursor-pointer rounded-2xl border border-white/80 p-3.5 backdrop-blur-md text-left shadow-clay transition duration-300 ease-out hover:-translate-y-1 hover:-rotate-[0.6deg] hover:shadow-brutal-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-primary/30 ${due.card} ${
         flash ? 'animate-handoff' : ''
       }`}
     >
-      {/* 1. Title */}
-      <h3 className={`text-sm font-semibold leading-snug text-ink ${task.status === 'done' ? 'line-through decoration-ink/40' : ''}`}>{task.title}</h3>
-
-      {/* 2. Tags */}
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      {/* 1. Type tag (M6) on top, like a label */}
+      <div className="flex items-center justify-between gap-2">
         <TypeBadge type={task.type} />
         {task.dueDate && (
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${due.chip}`}>
+          <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-bold ${due.chip}`}>
             {state === 'overdue' && '⚠ '}
             {dueText(task, now)}
           </span>
         )}
       </div>
 
-      {/* 3. Footer */}
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-ink/10 pt-2.5">
+      {/* 2. Title + one-line description */}
+      <h3 className={`mt-2 text-[15px] font-bold leading-snug text-ink ${task.status === 'done' ? 'line-through decoration-ink/30' : ''}`}>{task.title}</h3>
+      {task.description && <p className="mt-0.5 truncate text-xs text-ink-muted">{task.description}</p>}
+
+      {/* 3. Footer: owner (M7) · due chip (M8) · Context (M10) · hand-off (M7) */}
+      <div className="mt-3 flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
           <Avatar name={task.assignee} />
-          <span className="truncate text-xs font-medium text-ink">{task.assignee}</span>
+          <span className="truncate text-xs font-semibold text-ink">{task.assignee}</span>
         </div>
 
-        <div className="flex items-center gap-0.5 text-ink-muted">
+        <div className="flex shrink-0 items-center gap-1 text-ink-muted">
           <CopyContextButton task={task} onCopied={onCopied} />
-          <label className="relative flex h-7 w-7 cursor-pointer items-center justify-center rounded hover:bg-ink/10 hover:text-ink" title="Hand off to…" onClick={stop}>
+          <label className="relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-pastel-lilac/60 text-ink transition hover:rotate-180 hover:bg-pastel-lilac" title="Hand off to…" onClick={stop}>
             <span className="sr-only">Hand off to…</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
               <path d="M17 3l4 4-4 4M21 7H9M7 21l-4-4 4-4M3 17h12" />

@@ -5,44 +5,54 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Theme F · Neo-brutal
+        // Theme "Clay" · soft pastel
         brand: {
-          primary: '#FF6B4A', // coral
-          accent: '#FFE45C',  // sunny yellow
+          primary: '#FF6B57', // coral
+          accent: '#FFD66B',  // butter
         },
         surface: {
-          page: '#FFF4E0',    // cream
+          page: '#F6F7FB',
           card: '#FFFFFF',
+          side: '#BFDFFB',    // sidebar sky
         },
         ink: {
-          DEFAULT: '#111111', // text-primary + all borders
-          muted: '#5C5648',   // text-muted
+          DEFAULT: '#1E2235',
+          muted: '#6B7088',
         },
         pastel: {
-          mint: '#B8F2D0',
-          pink: '#FFC2D9',
-          yellow: '#FFE45C',
-          coral: '#FF8A7A',
-          lilac: '#D7C8FF',
-          stone: '#E8E4DA',
+          mint: '#C9F0DE',
+          pink: '#FFD6DC',
+          yellow: '#FFEAA8',
+          coral: '#FF8C7A',
+          lilac: '#DED7FA',
+          peach: '#FFDCC2',
+          sky: '#CFE6FD',
+          stone: '#EEF0F5',
         },
         // M6 tag-style
-        feature: '#13A35E',
-        bug: '#E8356F',
+        feature: '#25A86F',
+        bug: '#EE5A6F',
         // M8 due-tint
         due: {
-          safe: '#13A35E',
-          warning: '#E0A800',
-          overdue: '#E5281E',
-          neutral: '#8F8A7C',
+          safe: '#25A86F',
+          warning: '#E9A800',
+          overdue: '#EE4B3A',
+          neutral: '#9CA0B4',
         },
       },
       boxShadow: {
-        brutal: '3px 3px 0 0 #111111',
-        'brutal-lg': '5px 5px 0 0 #111111',
-        'brutal-sm': '2px 2px 0 0 #111111',
+        // kept the old names so every component picks up the soft look
+        brutal: '0 6px 18px -8px rgba(30,34,53,0.22)',
+        'brutal-lg': '0 16px 32px -12px rgba(30,34,53,0.28)',
+        'brutal-sm': '0 2px 8px -3px rgba(30,34,53,0.16)',
+        clay: '0 10px 24px -10px rgba(30,34,53,0.22), inset 0 -3px 0 rgba(30,34,53,0.05)',
+        glow: '0 8px 20px -6px rgba(255,107,87,0.55)',
       },
       keyframes: {
+        cardin: {
+          '0%': { opacity: '0', transform: 'translateY(14px) scale(0.97)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
         toast: {
           '0%': { opacity: '0', transform: 'translateY(8px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
@@ -56,6 +66,7 @@ export default {
       },
       animation: {
         toast: 'toast 200ms ease-out',
+        cardin: 'cardin 420ms cubic-bezier(0.22,1,0.36,1) both',
         handoff: 'handoff 450ms ease-in-out 3',
         pilot: 'toast 250ms ease-out',
       },

@@ -24,7 +24,7 @@ export function initials(name = '') {
 
 export default function Avatar({ name, size = 'sm' }) {
   const [broken, setBroken] = useState(false);
-  const dims = size === 'lg' ? 'h-9 w-9 text-sm' : 'h-6 w-6 text-[10px]';
+  const dims = size === 'xl' ? 'h-12 w-12 text-base' : size === 'lg' ? 'h-9 w-9 text-sm' : 'h-6 w-6 text-[10px]';
   const photo = MEMBER_PHOTO[name];
 
   if (photo && !broken) {
@@ -34,7 +34,7 @@ export default function Avatar({ name, size = 'sm' }) {
         alt={name}
         title={name}
         onError={() => setBroken(true)}
-        className={`shrink-0 rounded-full border-2 border-ink bg-white object-cover ${dims}`}
+        className={`shrink-0 rounded-full bg-white object-cover ring-2 ring-white shadow-brutal-sm ${dims}`}
       />
     );
   }
@@ -42,7 +42,7 @@ export default function Avatar({ name, size = 'sm' }) {
   return (
     <span
       title={name}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-bold border-2 border-ink ${dims} ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full font-mono font-bold ring-2 ring-white ${dims} ${
         MEMBER_STYLE[name] ?? 'bg-ink-muted text-white'
       }`}
     >

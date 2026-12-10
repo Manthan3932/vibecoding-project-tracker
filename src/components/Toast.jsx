@@ -14,9 +14,9 @@ export default function Toast({ toast, onDone }) {
       <div
         key={toast.id}
         role="status"
-        className="animate-toast flex items-center gap-2 rounded-md border-2 border-ink bg-brand-accent px-4 py-2.5 text-sm font-bold text-ink shadow-brutal-lg"
+        className="animate-toast flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-brutal-lg"
       >
-        <span className="h-2.5 w-2.5 rounded-full border-2 border-ink bg-brand-primary" />
+        <span className="h-2.5 w-2.5 rounded-full bg-brand-primary" />
         {toast.message}
       </div>
     </div>

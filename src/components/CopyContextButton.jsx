@@ -35,9 +35,9 @@ export default function CopyContextButton({ task, onCopied, variant = 'card' }) 
         onKeyDown={(e) => e.stopPropagation()}
         aria-label="Copy Context"
         title="Copy Context — paste into your AI"
-        className={`flex h-7 items-center gap-1 rounded px-1.5 text-[11px] font-semibold transition hover:bg-ink/10 hover:text-ink ${done ? 'bg-pastel-mint text-ink' : ''}`}
+        className={`flex h-7 w-7 items-center justify-center rounded-full text-ink transition ${done ? 'bg-pastel-mint' : 'bg-pastel-sky hover:bg-[#B5D8FB]'}`}
       >
-        {done ? '✓ Copied' : (<><CopyIcon className="h-3.5 w-3.5" /> Context</>)}
+        {done ? '✓' : <CopyIcon className="h-3.5 w-3.5" />}
       </button>
     );
   }
@@ -47,7 +47,7 @@ export default function CopyContextButton({ task, onCopied, variant = 'card' }) 
       type="button"
       onClick={copy}
       onKeyDown={(e) => e.stopPropagation()}
-      className="inline-flex items-center gap-1.5 rounded-md border-2 border-ink bg-brand-accent px-3 py-1.5 text-sm font-bold text-ink shadow-brutal-sm transition hover:-translate-y-0.5 hover:shadow-brutal"
+      className="inline-flex items-center gap-1.5 rounded-full bg-brand-primary px-4 py-2 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5"
       title="Copy task + context as an AI prompt"
     >
       <CopyIcon />

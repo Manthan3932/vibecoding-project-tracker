@@ -32,7 +32,7 @@ function AnchorCard({ anchor, onChange }) {
   };
 
   return (
-    <div className={`flex items-center gap-2 rounded-md border-2 border-ink px-2.5 py-1.5 transition ${filled ? 'bg-pastel-mint' : 'bg-white'}`}>
+    <div className={`flex items-center gap-2 rounded-2xl border border-white/70 px-3 py-2 shadow-brutal-sm backdrop-blur-md transition ${filled ? 'bg-pastel-mint/70' : 'bg-white/55'}`}>
       <div className="flex shrink-0 items-center gap-1.5">
         <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-ink" aria-hidden="true">
@@ -41,7 +41,7 @@ function AnchorCard({ anchor, onChange }) {
           {anchor.label}
         </span>
         <span
-          className={`h-2.5 w-2.5 rounded-full border-2 border-ink ${filled ? 'bg-due-safe' : 'bg-transparent'}`}
+          className={`h-2.5 w-2.5 rounded-full ${filled ? 'bg-due-safe' : 'bg-ink/15'}`}
           title={filled ? 'Link added' : 'No link yet'}
           aria-label={filled ? `${anchor.label}: link added` : `${anchor.label}: empty`}
         />
@@ -56,10 +56,10 @@ function AnchorCard({ anchor, onChange }) {
           onChange={(e) => setValue(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-1.5 py-0.5 text-[11px] placeholder:text-ink-muted/60 hover:border-ink/20 text-ink outline-none focus:border-ink focus:bg-white"
+          className="min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-1.5 py-0.5 text-[11px] placeholder:text-ink-muted/60 hover:border-ink/10 text-ink outline-none focus:border-brand-primary/40 focus:bg-white"
         />
         {filled && (
-          <a href={anchor.url} target="_blank" rel="noreferrer" className="rounded-sm border-2 border-ink bg-white px-1.5 text-xs font-bold text-ink hover:bg-brand-accent" title="Open link">
+          <a href={anchor.url} target="_blank" rel="noreferrer" className="rounded-full bg-white px-2 text-xs font-bold text-ink shadow-brutal-sm hover:bg-pastel-yellow" title="Open link">
             ↗
           </a>
         )}
