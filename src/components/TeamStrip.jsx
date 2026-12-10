@@ -4,7 +4,7 @@ import Avatar from './Avatar.jsx';
 /** M7 — who is currently driving what (In Progress + Review tasks per teammate). */
 export default function TeamStrip({ tasks }) {
   return (
-    <div className="mb-5 flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2">
       {TEAM.map((name) => {
         const driving = tasks.filter((t) => t.assignee === name && (t.status === 'in-progress' || t.status === 'review'));
         return (

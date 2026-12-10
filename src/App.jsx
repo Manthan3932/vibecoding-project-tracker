@@ -4,6 +4,7 @@ import Board from './components/Board.jsx';
 import TaskModal from './components/TaskModal.jsx';
 import TeamStrip from './components/TeamStrip.jsx';
 import Toast from './components/Toast.jsx';
+import DueLegend from './components/DueLegend.jsx';
 
 export { STAGES, TEAM };
 
@@ -63,6 +64,13 @@ export default function App() {
     closeModal();
   };
 
+  // M8 due-tint — re-evaluate once a minute so colors update by themselves.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+
   // Toasts (M7 handoff, M10 copy).
   const [toast, setToast] = useState(null);
   const notify = useCallback((message) => setToast({ message, id: Date.now() }), []);
@@ -92,9 +100,12 @@ export default function App() {
         </button>
       </header>
 
-      <TeamStrip tasks={tasks} />
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <TeamStrip tasks={tasks} />
+        <DueLegend />
+      </div>
 
-      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} flashId={flashId} />
+      <Board tasks={tasks} onOpen={openEdit} onHandoff={handoff} flashId={flashId} now={now} />
 
       {editing && (
         <TaskModal
